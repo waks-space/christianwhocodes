@@ -1,0 +1,69 @@
+# ramani: pyproject.toml
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "christianwhocodes"
+version = "1.0.0"
+description = "Type it once. Run it everywhere. My everyday shell habits for Windows, Linux and Termux."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kevin Wasike Wakhisi", email = "kevin@kvnwaks.me" }]
+maintainers = [{ name = "Kevin Wasike Wakhisi", email = "kevin@kvnwaks.me" }]
+requires-python = ">=3.13"
+keywords = [
+    "waks-space",
+    "christianwhocodes",
+    "cwc",
+    "cli",
+    "aliases",
+    "dotfiles",
+    "termux",
+    "git-bash",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Framework :: Django",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Android",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Utilities",
+]
+dependencies = ["django>=6.1.4", "pathspec>=1.1.1"]
+
+[project.scripts]
+christianwhocodes = "christianwhocodes.cli:main"
+cwc = "christianwhocodes.cli:main"
+
+[project.urls]
+Repository = "https://github.com/waks-space/christianwhocodes"
+
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "django-stubs>=6.1.3",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ramani>=0.1.2",
+]
+
+[tool.uv]
+preview-features = ["format-command", "check-command"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
